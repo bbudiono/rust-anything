@@ -44,6 +44,7 @@ pub mod front_door_http;
 pub mod fuzz;
 pub mod gate;
 pub mod go;
+pub mod guarded;
 pub mod harness;
 pub mod harness_c;
 pub mod harness_csharp;

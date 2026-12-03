@@ -94,6 +94,7 @@ fn from_tests(root: &std::path::Path, unit: &str, test: &[&str]) -> (String, Str
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs test_command, which this build refuses"]
 fn records_the_calls_a_python_test_suite_makes() {
     if !common::have("python3") {
         return;
@@ -130,6 +131,7 @@ fn records_the_calls_a_python_test_suite_makes() {
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs test_command, which this build refuses"]
 fn records_python_test_calls_that_pass_arguments_by_keyword() {
     if !common::have("python3") {
         return;
@@ -180,6 +182,7 @@ fn records_python_test_calls_that_pass_arguments_by_keyword() {
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs test_command, which this build refuses"]
 fn diff_replays_python_keyword_arguments_by_their_binding_names() {
     if !common::have("python3") {
         return;
@@ -922,6 +925,7 @@ fn record_inputs_rejects_kwargs_on_a_typescript_unit() {
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs test_command, which this build refuses"]
 fn from_tests_singular_one_call() {
     if !common::have("python3") {
         return;
@@ -1440,6 +1444,7 @@ fn a_float_tolerance_changed_after_recording_is_tampering() {
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs test_command, which this build refuses"]
 fn concurrent_python_from_tests_captures_isolate_each_runs_calls_and_leave_no_raw_file() {
     let Some(py) = common::python() else {
         return;
@@ -1522,6 +1527,7 @@ fn concurrent_python_from_tests_captures_isolate_each_runs_calls_and_leave_no_ra
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs test_command, which this build refuses"]
 fn failed_from_tests_spawn_leaves_no_raw_capture_file() {
     let Some(_py) = common::python() else {
         return;
@@ -1567,6 +1573,7 @@ fn failed_from_tests_spawn_leaves_no_raw_capture_file() {
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs test_command, which this build refuses"]
 fn record_from_tests_reports_capture_byte_cap_from_env() {
     let Some(py) = common::python() else {
         return;

@@ -694,6 +694,9 @@ fn shell(
     repo: &Path,
     env: &[(String, String)],
 ) -> Result<crate::process::Output> {
+    if crate::guarded::ENFORCED {
+        return Err(crate::guarded::refuse("`db_reset`/`db_dump`"));
+    }
     let cmd = with_repo_scripts(cmd, repo);
     #[cfg(windows)]
     let mut c = {

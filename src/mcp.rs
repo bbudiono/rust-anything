@@ -1271,6 +1271,7 @@ fn check_standing(repo: &Path, shown: &str) -> Result<Value> {
 }
 
 fn call(name: &str, args: &Value) -> Result<Value> {
+    crate::guarded::check_mcp(name, args)?;
     let path = |key: &str| -> Result<PathBuf> {
         opt_string(args, key)?
             .map(PathBuf::from)

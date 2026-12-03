@@ -2495,6 +2495,7 @@ fn ra(repo: &Path, token: Option<&str>, args: &[&str]) -> std::process::Output {
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs --db-reset, which this build refuses"]
 fn a_record_that_fails_on_a_later_case_keeps_the_last_recording_and_snapshot() {
     let Some((repo, python)) = data_server_repo("db-dump") else {
         return;

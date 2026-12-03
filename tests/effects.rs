@@ -308,6 +308,7 @@ print("added", name)
 "#;
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs db_dump, which this build refuses"]
 fn rows_written_differently_fail_replay_through_the_db_dump() {
     let Some(python) = common::python() else {
         return;
@@ -515,6 +516,7 @@ fn same_mail_with_different_mime_framing_matches_unless_smtp_raw() {
 }
 
 #[test]
+#[ignore = "guarded build (EA#4159): runs db_reset/db_dump, which this build refuses"]
 fn db_reset_and_dump_run_where_the_case_runs() {
     let Some(python) = common::python() else {
         return;

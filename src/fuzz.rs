@@ -653,6 +653,9 @@ fn from_generator(
     seed: u64,
     cases: usize,
 ) -> Result<Vec<Value>> {
+    if crate::guarded::ENFORCED {
+        return Err(crate::guarded::refuse("`--generator`"));
+    }
     let words = crate::app::shell_split(command)?;
     let Some((program, args)) = words.split_first() else {
         bail!("`--generator` is empty: give the command that prints the inputs");

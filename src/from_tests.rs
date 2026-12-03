@@ -228,6 +228,9 @@ fn write_test_inputs_atomic(crate_dir: &Path, contents: &str, run_id: &str) -> R
 }
 
 pub fn capture(crate_dir: &Path, command: &[String]) -> Result<Capture> {
+    if crate::guarded::ENFORCED {
+        return Err(crate::guarded::refuse("`test_command`"));
+    }
     let max_bytes = parse_max_bytes(std::env::var(MAX_BYTES_ENV).ok().as_deref());
     let (capture, _) = capture_with_max_bytes(crate_dir, command, max_bytes)?;
     Ok(capture)

@@ -4435,6 +4435,7 @@ fn gate_catches_hard_coded_results_edited_recordings_and_removed_tests() {
 
 #[cfg(unix)]
 #[test]
+#[ignore = "guarded build (EA#4159): runs go --agent, which this build refuses"]
 fn go_lets_its_agent_run_diff_while_it_holds_the_recording() {
     let Some(python) = common::python() else {
         return;

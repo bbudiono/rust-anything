@@ -1229,6 +1229,11 @@ fn version_json() -> String {
 }
 
 fn main() -> ExitCode {
+    let argv: Vec<String> = std::env::args().collect();
+    if let Err(e) = rust_anything::guarded::check_argv(&argv) {
+        eprintln!("error: {e:#}");
+        return ExitCode::from(2);
+    }
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.len() == 2
         && args.contains(&"--version".to_string())

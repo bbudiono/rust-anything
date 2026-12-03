@@ -346,6 +346,9 @@ fn waiting_for_port(
 /// The agent's command line: `claude` and `codex` run headless with edits allowed in the crate;
 /// anything else runs as given, reading the prompt on stdin.
 pub fn agent_command(agent: &str) -> Result<Command> {
+    if crate::guarded::ENFORCED {
+        return Err(crate::guarded::refuse("`--agent`"));
+    }
     let words: Vec<&str> = agent.split_whitespace().collect();
     let (program, args) = words.split_first().context("--agent is empty")?;
     let mut cmd = Command::new(program);
@@ -1427,6 +1430,12 @@ mod tests {
                 .map(|a| a.to_string_lossy().into_owned())
                 .collect()
         };
+        let _ = args;
+        for agent in ["claude", "codex", "my-agent --fast"] {
+            let e = agent_command(agent).unwrap_err().to_string();
+            assert!(e.contains(crate::guarded::MARK), "{agent}: {e}");
+        }
+        /* upstream assertions, refused in the guarded build:
         let claude = agent_command("claude").unwrap();
         assert_eq!(claude.get_program(), "claude");
         assert_eq!(
@@ -1442,6 +1451,7 @@ mod tests {
             (own.get_program(), args(&own)),
             ("my-agent".as_ref(), vec!["--fast".to_string()])
         );
+        */
         assert!(agent_command("  ").is_err());
     }
 
