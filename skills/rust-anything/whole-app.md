@@ -130,7 +130,9 @@ server runs as `php -S 127.0.0.1:{port} router.php`; a C# app is recorded built
 app sends email, calls webhooks or APIs, or writes a database, record those too: `--effects
 http,smtp` (and `--effect-env VAR=KIND` for its own URL or mail settings), `--db-reset` and
 `--db-dump` for the database. Ask the user for the reset and dump commands when the database is
-not a local file. Then `rust-anything app replay <repo>`: the original must pass 100%. Flags are
+not a local file. Note: this guarded build refuses `--db-reset` and `--db-dump` (they are saved
+with the cases and would run again on every replay); record without them and tell the user the
+database writes are not compared. Then `rust-anything app replay <repo>`: the original must pass 100%. Flags are
 saved in `rust/app-cases/rust-anything.json`; see
 [Saved settings](https://github.com/erkamyaman/rust-anything/blob/main/docs/whole-apps.md#saved-settings-rustapp-casesrust-anythingjson)
 for which settings stick, merge, or clear on re-record.

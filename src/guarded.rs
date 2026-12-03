@@ -172,4 +172,26 @@ mod tests {
         assert!(check_mcp("app_replay", &json!({ "repo": ".", "agent": 5 })).is_ok());
         assert!(check_mcp("record", &json!({ "crate": ".", "test_command": ["x"] })).is_ok());
     }
+
+    #[test]
+    fn the_skill_says_port_in_your_own_session_and_never_headless() {
+        // goal_ecosystem_rust_anything requirement 5: the skill an agent reads (and doctor
+        // compares byte-for-byte) carries the guarded build's duties, not upstream's.
+        let skill = include_str!("../skills/rust-anything/SKILL.md");
+        for phrase in [
+            "Port in your own session",
+            "Never drive Claude or Codex headless",
+            "`claude -p`",
+            "never run `rust-anything setup`",
+            "bbudiono/rust-anything",
+        ] {
+            assert!(skill.contains(phrase), "SKILL.md lacks {phrase:?}");
+        }
+        assert!(
+            !skill.contains("cargo install rust-anything`"),
+            "SKILL.md still installs upstream"
+        );
+        let whole = include_str!("../skills/rust-anything/whole-app.md");
+        assert!(whole.contains("this guarded build refuses `--db-reset` and `--db-dump`"));
+    }
 }

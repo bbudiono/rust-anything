@@ -9,6 +9,12 @@ rust-anything gives you ground truth; you write the Rust. Port one unit at a tim
 goal is the whole app, and call a unit's port done only when `gate` passes. A whole app is done
 only when `rust-anything obligations <repo> --check` also lists nothing and `app lift` has passed.
 
+**Guarded build (bbudiono/rust-anything).** Port in your own session: you are the agent that
+writes the Rust. Never drive Claude or Codex headless (`claude -p`, `codex exec`), and never run
+`rust-anything setup`. This build refuses every input that would run a command for you:
+`go --agent`, `--generator`, `--test-command`, `--db-reset`, `--db-dump`, and `setup` except
+`--dry-run` or `--help`. Run the original you are porting only inside a container.
+
 **Whole app to a pure Rust app** (the user wants the app rewritten in Rust, with the original kept
 only as reference): read [whole-app.md](whole-app.md) first and follow it. It grills the user on
 the decisions, researches the dependencies, records the whole app, puts a Rust front door in front
@@ -36,9 +42,10 @@ Tools: the `rust-anything` CLI, or the same steps as MCP tools (`rust-anything m
 `obligations_fallbacks` (the first two only read; the third writes only with `write` or `inputs`;
 none waives, attests or binds: those are the user's decisions and have no tool, see "Rules" in
 [whole-app.md](whole-app.md)), and for a new app `new` and `spec_check`.
-If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, ask the user
-to install it (`cargo install rust-anything`) and run
-`rust-anything setup`, then restart the agent. When a step fails because a runtime, the agent
+If the MCP tools are not available, use the CLI; if `rust-anything` is not installed, install the
+guarded build (`cargo install --git https://github.com/bbudiono/rust-anything --tag <pinned tag>
+--locked rust-anything --root ~/.local`), wire it with `~/.agents/bin/rust_anything_host.py`
+(never run `rust-anything setup`), then restart the agent. When a step fails because a runtime, the agent
 setup or the MCP server is missing or out of date, run `rust-anything doctor`: it checks each one
 and prints the command that fixes it.
 
@@ -56,7 +63,7 @@ rust-anything go -- python3 app.py          # build, diff, gate, and enable when
 It picks the outermost exported function of a portable unit that takes arguments, batched where
 `profile` advises it (`--function` picks another), and records generated cases plus the calls the
 workload makes. You are the agent: port only that function, and do not pass `--agent` (that hands
-the port to another agent process). `go` switches the unit on only when every case matches, gate
+the port to another agent process, and this build refuses it). `go` switches the unit on only when every case matches, gate
 passes and `bench` shows it is not slower as its callers call it; a `slower` stage names the
 batch class to call from the loop or the caller to port with it. Report its stage and next step
 to the user. `rust-anything report <crate>` then writes
