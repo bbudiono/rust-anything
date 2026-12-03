@@ -1,6 +1,6 @@
 ---
 name: rust-anything
-description: Port or migrate TypeScript/JavaScript, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell and Swift to Rust with the rust-anything CLI or MCP tools, from one hot function up to a whole app rewritten as a pure Rust app - profile, plan, bridge one unit at a time, record the original's behavior, port, diff, bench, shadow and gate; batch hot loops so they run in Rust on all cores. Also writes a new CLI app in Rust spec first, checked against cases the user approved. Use when asked to rewrite, port or migrate code or an app to Rust, to plan such a migration, to make slow code faster with Rust, or to build a new command-line tool in Rust.
+description: Port TypeScript/JS, Python, C, Go, Ruby, Java, Kotlin, PHP, C#, PowerShell or Swift to Rust, one unit or a whole app, with the guarded rust-anything CLI: record, port, diff, gate. Use when asked to rewrite, port or migrate code to Rust, make slow code faster in Rust, or build a Rust CLI spec-first.
 ---
 
 # Migration to Rust with rust-anything

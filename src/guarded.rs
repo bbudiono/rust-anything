@@ -194,4 +194,18 @@ mod tests {
         let whole = include_str!("../skills/rust-anything/whole-app.md");
         assert!(whole.contains("this guarded build refuses `--db-reset` and `--db-dump`"));
     }
+
+    #[test]
+    fn the_skill_description_fits_the_fleet_catalog_cap() {
+        // repo_ecosystem_agents skill_validate.py DESC_MAX = 300 (P0.9): every CLI loads every
+        // skill's description, so the fleet caps it; doctor needs this copy byte-identical.
+        let skill = include_str!("../skills/rust-anything/SKILL.md");
+        let line = skill
+            .lines()
+            .find(|l| l.starts_with("description: "))
+            .unwrap();
+        let description = &line["description: ".len()..];
+        assert!(description.len() <= 300, "{} chars", description.len());
+        assert!(description.contains("Use when"));
+    }
 }
